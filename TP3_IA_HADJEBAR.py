@@ -31,3 +31,13 @@ plt.show()
 
 X = np.array([motif_A, motif_C]) 
 Targets = np.array([[1, 0], [0, 1]])
+
+# Fonction de Heaviside
+def heaviside(v):
+    return np.where(v >= 0, 1, 0)
+
+# Calcul de la sortie du perceptron 
+def calcul_sortie(x, W, theta):
+    # Calcul de la somme pondérée moins le seuil
+    potentiel = np.dot(x, W) - theta
+    return heaviside(potentiel)
