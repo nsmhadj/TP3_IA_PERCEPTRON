@@ -81,3 +81,55 @@ def apprentissage_seq(X, Targets, theta, mu, max_epochs):
             break
 
     return W, erreurs, normes_W
+
+# Apprentissage alterné de A et C
+def apprentissage_alt(X, Targets, theta, mu, max_epochs):
+    W = np.zeros((25, 2))
+    erreurs = []
+    normes_W = []
+
+    for epoch in range(max_epochs):
+        err_tot = 0
+
+        # Présentation de A
+        y_A = calcul_sortie(X[0], W, theta)
+        err_A = Targets[0] - y_A
+        W = W + mu * np.outer(X[0], err_A)
+        err_tot = err_tot + np.sum(np.abs(err_A))
+
+        # Présentation de C
+        y_C = calcul_sortie(X[1], W, theta)
+        err_C = Targets[1] - y_C
+        W = W + mu * np.outer(X[1], err_C)
+        err_tot = err_tot + np.sum(np.abs(err_C))
+
+        erreurs.append(err_tot)
+        normes_W.append(np.linalg.norm(W))
+
+        if err_tot == 0:
+            print(f"Convergence à l'époque {epoch}")
+            break
+
+    return W, erreurs, normes_W
+
+
+# Paramètres 
+theta = 1.0
+mu = 0.1
+max_epochs = 100
+
+# Test sur méthodes
+W_seq, err_seq, norm_seq = apprentissage_seq(X, Targets, theta, mu, max_epochs)
+W_alt, err_alt, norm_alt = apprentissage_alt(X, Targets, theta, mu, max_epochs)
+
+# Vérification de l'apprentissage
+print("\n=== Vérification finale ===")
+y_A_seq = calcul_sortie(X[0], W_seq, theta)
+y_C_seq = calcul_sortie(X[1], W_seq, theta)
+print(f"Séquentiel - A : {y_A_seq} (cible : {Targets[0]})")
+print(f"Séquentiel - C : {y_C_seq} (cible : {Targets[1]})")
+
+y_A_alt = calcul_sortie(X[0], W_alt, theta)
+y_C_alt = calcul_sortie(X[1], W_alt, theta)
+print(f"Alterné - A : {y_A_alt} (cible : {Targets[0]})")
+print(f"Alterné - C : {y_C_alt} (cible : {Targets[1]})")
