@@ -161,3 +161,48 @@ plt.grid()
 
 plt.tight_layout()
 plt.show()
+
+# Test de robustesse au bruit
+def ajouter_bruit(motif, proba):
+    m = motif.copy()
+    for i in range(len(m)):
+        if np.random.rand() < proba:
+            m[i] = 1 - m[i]  # Inversion du pixel
+    return m
+
+print("\nTest de robustesse...")
+probas = np.arange(0, 0.65, 0.05)
+resultats_seq = []
+resultats_alt = []
+
+for p in probas:
+    correct_seq = 0
+    correct_alt = 0
+
+    # 100 tests pour chaque niveau de bruit
+    for t in range(100):
+        idx = np.random.randint(0, 2)  # Choix aléatoire entre A et C
+        m_bruite = ajouter_bruit(X[idx], p)
+
+        y_seq = calcul_sortie(m_bruite, W_seq, theta)
+        y_alt = calcul_sortie(m_bruite, W_alt, theta)
+
+        # Vérification des résultats
+        if np.array_equal(y_seq, Targets[idx]):
+            correct_seq += 1
+        if np.array_equal(y_alt, Targets[idx]):
+            correct_alt += 1
+
+    resultats_seq.append(correct_seq)
+    resultats_alt.append(correct_alt)
+
+# Affichage des performances
+plt.figure(figsize=(7, 5))
+plt.plot(probas, resultats_seq, 'b-o', label='Séquentiel')
+plt.plot(probas, resultats_alt, 'g-s', label='Alterné')
+plt.xlabel("Probabilité du bruit")
+plt.ylabel("Nombre de classifications correctes (sur 100)")
+plt.title("Robustesse au bruit")
+plt.legend()
+plt.grid()
+plt.show()
