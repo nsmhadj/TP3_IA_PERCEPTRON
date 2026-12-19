@@ -133,3 +133,31 @@ y_A_alt = calcul_sortie(X[0], W_alt, theta)
 y_C_alt = calcul_sortie(X[1], W_alt, theta)
 print(f"Alterné - A : {y_A_alt} (cible : {Targets[0]})")
 print(f"Alterné - C : {y_C_alt} (cible : {Targets[1]})")
+
+# Affichage des courbes d'erreur
+plt.figure(figsize=(12, 4))
+
+plt.subplot(1, 3, 1)
+plt.plot(err_seq)
+plt.title("Erreur - Séquentiel")
+plt.xlabel("Itérations")
+plt.ylabel("Erreur")
+plt.grid()
+
+plt.subplot(1, 3, 2)
+plt.plot(err_alt, 'g')
+plt.title("Erreur - Alterné")
+plt.xlabel("Époques")
+plt.ylabel("Erreur")
+plt.grid()
+
+# Affichage de la norme des poids
+plt.subplot(1, 3, 3)
+plt.plot(norm_alt, color='purple')
+plt.title("Norme ||W||")
+plt.xlabel("Époques")
+plt.ylabel("||W||")
+plt.grid()
+
+plt.tight_layout()
+plt.show()
