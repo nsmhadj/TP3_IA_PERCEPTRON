@@ -206,3 +206,22 @@ plt.title("Robustesse au bruit")
 plt.legend()
 plt.grid()
 plt.show()
+
+# Visualisation des poids appris
+max_val = np.max(np.abs(W_alt))
+
+plt.figure(figsize=(8, 4))
+
+plt.subplot(1, 2, 1)
+# Échelle de couleurs centrée sur zéro
+plt.imshow(W_alt[:, 0].reshape(5, 5), cmap='bwr', vmin=-max_val, vmax=max_val)
+plt.title("Poids du neurone A")
+plt.colorbar()
+
+plt.subplot(1, 2, 2)
+plt.imshow(W_alt[:, 1].reshape(5, 5), cmap='bwr', vmin=-max_val, vmax=max_val)
+plt.title("Poids du neurone C")
+plt.colorbar()
+
+plt.tight_layout()
+plt.show()
